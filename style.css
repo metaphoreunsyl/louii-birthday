@@ -1,0 +1,275 @@
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(180deg,#F8FCFF,#EDF7FF,#E6F3FF);
+  color:#334155;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+.container{
+  min-height:100vh;
+  padding:35px 20px 80px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+
+#slidePage{
+  justify-content:flex-start;
+  padding-top:30px;
+  position:relative;
+}
+
+.small-text{
+  color:#8FA4C4;
+  letter-spacing:5px;
+}
+
+.count{
+  font-size:130px;
+  font-weight:bold;
+  color:#7EB6FF;
+  animation:pop .7s infinite alternate;
+}
+
+@keyframes pop{
+  from{transform:scale(1)}
+  to{transform:scale(1.1)}
+}
+
+.hidden{
+  display:none;
+}
+
+.card{
+  width:90%;
+  max-width:430px;
+  background:rgba(255,255,255,.92);
+  border-radius:28px;
+  padding:18px;
+  box-shadow:0 15px 40px rgba(126,182,255,.18);
+  border:2px solid #DCEEFF;
+  position:relative;
+}
+
+.wish-card{
+  min-height:560px;
+}
+
+.slide-card{
+  height:620px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+
+.card-content{
+  flex:1;
+  overflow-y:auto;
+  overflow-x:hidden;
+  scrollbar-width:none;
+}
+
+.card-content::-webkit-scrollbar{
+  display:none;
+}
+
+.card-footer{
+  flex-shrink:0;
+  background:transparent;
+  padding-top:10px;
+  position:relative;
+  z-index:10;
+}
+
+.wish-title{
+  color:#6A9BEF;
+  font-size:28px;
+  margin-top:60px;
+}
+
+.cake{
+  margin:115px auto 30px;
+  width:150px;
+  height:70px;
+  background:#8DC5FF;
+  border-radius:15px;
+  position:relative;
+  box-shadow:0 12px 0 #D8ECFF;
+}
+
+.cake::before{
+  content:"";
+  position:absolute;
+  top:10px;
+  left:15px;
+  width:120px;
+  height:12px;
+  background:#B9DCFF;
+  border-radius:20px;
+}
+
+.cake::after{
+  content:"";
+  position:absolute;
+  top:14px;
+  left:35px;
+  width:12px;
+  height:12px;
+  background:#ff8fa3;
+  border-radius:50%;
+  box-shadow:42px 0 #94d69b,84px 0 #ffd166;
+}
+
+.candle{
+  width:25px;
+  height:70px;
+  background:repeating-linear-gradient(
+    45deg,
+    #9ccfff 0 10px,
+    #5fa8ff 10px 18px
+  );
+  position:absolute;
+  left:62px;
+  top:-65px;
+  border-radius:8px;
+}
+
+.flame{
+  width:22px;
+  height:35px;
+  background:linear-gradient(#ffd166,#ff8c00);
+  border-radius:50% 50% 50% 50%;
+  position:absolute;
+  top:-38px;
+  left:2px;
+  cursor:pointer;
+  animation:flameMove .25s infinite alternate;
+}
+
+@keyframes flameMove{
+  from{transform:rotate(-5deg) scale(1)}
+  to{transform:rotate(6deg) scale(1.12)}
+}
+
+.flame.out{
+  animation:blowOut .45s forwards;
+}
+
+@keyframes blowOut{
+  0%{transform:scale(1) translateX(0);opacity:1}
+  100%{transform:scale(.2) translateX(45px);opacity:0}
+}
+
+.note{
+  color:#7D8FA8;
+  margin-top:70px;
+  font-size:18px;
+}
+
+.slide-img{
+  width:100%;
+  height:300px;
+  object-fit:contain;
+  border-radius:24px;
+  display:block;
+  margin-bottom:15px;
+}
+
+.text-box{
+  font-size:17px;
+  line-height:1.9;
+  color:#566B8C;
+  text-align:left;
+  white-space:pre-line;
+  width:100%;
+  padding:0 8px;
+  position:relative;
+  z-index:2;
+}
+
+.page{
+  color:#8FA4C4;
+  margin-top:8px;
+}
+
+.btns{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:22px;
+  margin:12px 0 0;
+}
+
+button{
+  border:none;
+  background:#7EB6FF;
+  color:white;
+  font-size:24px;
+  width:58px;
+  height:58px;
+  border-radius:50%;
+  cursor:pointer;
+  box-shadow:0 8px 18px rgba(126,182,255,.35);
+}
+
+.loading-dots{
+  display:flex;
+  gap:10px;
+  margin-top:16px;
+}
+
+.loading-dots span{
+  width:10px;
+  height:10px;
+  background:#7EB6FF;
+  border-radius:50%;
+  animation:loadingDots 1.2s infinite ease-in-out;
+}
+
+.loading-dots span:nth-child(2){animation-delay:.2s}
+.loading-dots span:nth-child(3){animation-delay:.4s}
+
+@keyframes loadingDots{
+  0%,80%,100%{transform:scale(.4);opacity:.3}
+  40%{transform:scale(1);opacity:1}
+}
+
+#sakura-bg{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  display:none;
+  z-index:0;
+}
+
+.sakura-petal{
+  position:fixed;
+  top:-30px;
+  width:10px;
+  height:14px;
+  background:#f8b9d4;
+  border-radius:80% 20% 80% 20%;
+  opacity:.3;
+  animation:sakuraFall linear forwards;
+}
+
+@keyframes sakuraFall{
+  0%{transform:translateY(-40px) translateX(0) rotate(0deg);opacity:0}
+  15%{opacity:.35}
+  100%{transform:translateY(110vh) translateX(45px) rotate(260deg);opacity:0}
+}
+
+.confetti-piece{
+  position:fixed;
+  pointer-events:none;
+  z-index:9999;
+  will-change:transform,opacity;
+}
